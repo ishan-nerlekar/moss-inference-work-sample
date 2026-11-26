@@ -1,0 +1,8 @@
+moss/fastlane-1 | 6/6 ok | reasoning_tokens 0 | cold 323 | warm TTFT p50 380 max 464 | total p50 562 | in/out 107/24
+anthropic/claude-haiku-5.5 | 6/6 ok | reasoning_tokens 0 | cold 657 | warm TTFT p50 589 max 668 | total p50 817 | in/out 59/54
+openai/gpt-6-luna | 6/6 ok | reasoning_tokens 27 | cold 1108 | warm TTFT p50 1326 max 1726 | total p50 1521 | in/out 43/53
+google/gemini-3.5-flash-lite | 6/6 ok | reasoning_tokens 0 | cold 754 | warm TTFT p50 796 max 898 | total p50 827 | in/out 40/19
+z-ai/glm-5.3-flash | 6/6 ok | reasoning_tokens 170 | cold 1837 | warm TTFT p50 1345 max 2265 | total p50 1429 | in/out 47/204
+deepseek/deepseek-v4.1-flash | 6/6 ok | reasoning_tokens 71 | cold 1073 | warm TTFT p50 1413 max 1879 | total p50 1500 | in/out 64/101
+minimax/minimax-m3.1-flash | 6/6 ok | reasoning_tokens 147 | cold 1754 | warm TTFT p50 1352 max 1552 | total p50 1428 | in/out 214/175
+qwen/qwen3.8-flash | 6/6 ok | reasoning_tokens 66 | cold 2334 | warm TTFT p50 1794 max 2171 | total p50 1824 | in/out 90/85

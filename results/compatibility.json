@@ -1,0 +1,112 @@
+[
+  {
+    "case": "openai sdk chat.completions",
+    "pass": true,
+    "detail": "Hi there, friend!"
+  },
+  {
+    "case": "openai sdk responses (haiku)",
+    "pass": true,
+    "detail": "Hello, friend there!"
+  },
+  {
+    "case": "openai sdk chat stream",
+    "pass": true,
+    "detail": "15 chunks: '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15'"
+  },
+  {
+    "case": "moss sdk MossInference.responses.create",
+    "pass": true,
+    "detail": "101"
+  },
+  {
+    "case": "tool call emitted (moss/fastlane-1)",
+    "pass": true,
+    "detail": "[{'id': 'chatcmpl-tool-8e16865e57594a94', 'type': 'function', 'function': {'name': 'get_order_status', 'arguments': '{\"order_id\": \"A-1042\"}'}}]"
+  },
+  {
+    "case": "tool result used in answer (moss/fastlane-1)",
+    "pass": true,
+    "detail": "Your order A-1042 is **out for delivery** and is expected to arrive by **6 PM today**."
+  },
+  {
+    "case": "tool call emitted (anthropic/claude-haiku-5.5)",
+    "pass": true,
+    "detail": "[{'id': 'toolu_01Fb2XBfk6bXqUgjvKxN1pVx', 'type': 'function', 'function': {'name': 'get_order_status', 'arguments': '{\"order_id\": \"A-1042\"}'}}]"
+  },
+  {
+    "case": "tool result used in answer (anthropic/claude-haiku-5.5)",
+    "pass": true,
+    "detail": "Your order A-1042 is out for delivery and is expected to arrive today, Thursday, November 26, by 6pm."
+  },
+  {
+    "case": "structured output valid JSON w/ keys (moss/fastlane-1)",
+    "pass": true,
+    "detail": "{'city': 'Pune', 'country': 'India', 'population_millions': 6.577900398300658}"
+  },
+  {
+    "case": "structured output valid JSON w/ keys (anthropic/claude-haiku-5.5)",
+    "pass": true,
+    "detail": "{'city': 'Pune', 'country': 'India', 'population_millions': 3.1}"
+  },
+  {
+    "case": "retrieval with project index",
+    "pass": true,
+    "detail": "200 retrieve_ms=9.8 prompt_tokens=436 I have a Quick-Dry Camp Towel, an ultra-absorbent microfiber towel that dries fast, and a Hydration Pack, a 2L bladder backpack with a quick-sip hose designed for trail running and biking."
+  },
+  {
+    "case": "error: unknown model -> 400 model_not_found",
+    "pass": true,
+    "detail": "got 400 code=model_not_found type=invalid_request_error msg=Unknown model moss/does-not-exist. Send model moss/fastlane-1, or a vendor model name with your own key in X-Moss-Provider-Key. rid=32603ce44a424fc08a64e7236dfea50e"
+  },
+  {
+    "case": "error: temperature on anthropic (refused field) -> 400 unsupported_parameter",
+    "pass": true,
+    "detail": "got 400 code=unsupported_parameter type=invalid_request_error msg=temperature is not supported for model anthropic/claude-haiku-5.5. Remove it from the request. rid=2144ae9d271146fc947e2c483fe498f5"
+  },
+  {
+    "case": "error: index not in project -> 403 ",
+    "pass": true,
+    "detail": "got 403 code=permission_error type=permission_error msg=X-Moss-Indexes names an index outside this project rid=8b2fa83fa7a2407489f187b932fb3241"
+  },
+  {
+    "case": "error: 33 unknown indexes (>32) -> 400 ",
+    "pass": false,
+    "detail": "got 403 code=permission_error type=permission_error msg=X-Moss-Indexes names an index outside this project rid=d0c3a86c011e480ba4d097a26c38c356"
+  },
+  {
+    "case": "error: 33 x real index name (>32) -> 400 ",
+    "pass": false,
+    "detail": "got 200 code=None type=None msg={'id': 'resp_8156422459a4478fabfed3c520bcf340', 'object': 'response', 'created_at': 1795694926, 'status': 'completed', 'error': None, 'incomplete_details': None, 'model': 'moss/fastlane-1', 'instructi rid=8156422459a4478fabfed3c520bcf340"
+  },
+  {
+    "case": "error: malformed JSON -> 400 ",
+    "pass": true,
+    "detail": "got 400 code=invalid_request_error type=invalid_request_error msg=Request body must be JSON rid=8cbbe025a15a4038bb7833b50f75dbc5"
+  },
+  {
+    "case": "error: empty input string -> 400 ",
+    "pass": false,
+    "detail": "got 200 code=None type=None msg={'id': 'resp_bbd10fa6772b4f3aa4b17ab95fea19ef', 'object': 'response', 'created_at': 1795694927, 'status': 'completed', 'error': None, 'incomplete_details': None, 'model': 'moss/fastlane-1', 'instructi rid=bbd10fa6772b4f3aa4b17ab95fea19ef"
+  },
+  {
+    "case": "error: negative max_output_tokens -> 400 ",
+    "pass": true,
+    "detail": "got 400 code=invalid_request_error type=invalid_request_error msg=max_tokens must be at least 1, got -5. (parameter=max_tokens, value=-5) rid=b309f2846d5c44d989b68460ba14c25d"
+  },
+  {
+    "case": "error: haiku prompt > 64k on Moss key -> 400 context_length_exceeded",
+    "pass": true,
+    "detail": "got 400 code=context_length_exceeded type=invalid_request_error msg=This request has about 87518 prompt tokens. The limit is 64000. rid=84add61a408242899f4bdc1738c3a70d"
+  },
+  {
+    "case": "error: body > 4 MB -> 413 ",
+    "pass": true,
+    "detail": "got 413 code=invalid_request_error type=invalid_request_error msg=The request body is larger than 4194304 bytes rid=5cc970d789b742f4816baf3eda24ed98"
+  },
+  {
+    "case": "error: fastlane prompt > 262,144 tokens -> 400 context_length_exceeded",
+    "pass": true,
+    "detail": "got 400 code=context_length_exceeded type=invalid_request_error msg=This request has about 375097 prompt tokens. The limit is 262144. rid=1870170989df463c96b6348ce154618c"
+  }
+]

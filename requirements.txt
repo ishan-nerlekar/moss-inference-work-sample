@@ -1,0 +1,3 @@
+httpx
+openai
+moss>=1.22.0

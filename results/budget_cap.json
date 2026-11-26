@@ -1,0 +1,72 @@
+[
+  {
+    "model": "moss-advanced",
+    "cap_usd": 0.01,
+    "task": "task_6b3e135edc2d49a99ad6fdf37a913bf3",
+    "status": "failed",
+    "error": {
+      "code": "budget_exceeded",
+      "message": "Spent $0.02"
+    },
+    "model_usd": 0.023631,
+    "total_usd": 0.023964,
+    "steps": 1,
+    "overshoot_x": 2.36
+  },
+  {
+    "model": "moss-balanced",
+    "cap_usd": 0.01,
+    "task": "task_01af1947515040109316eb6b5c65d8ce",
+    "status": "failed",
+    "error": {
+      "code": "budget_exceeded",
+      "message": "Spent $0.02"
+    },
+    "model_usd": 0.023621,
+    "total_usd": 0.023954,
+    "steps": 1,
+    "overshoot_x": 2.36
+  },
+  {
+    "model": "moss-balanced",
+    "cap_usd": 0.05,
+    "task": "task_c281616f03b147daa066d31a9020489f",
+    "status": "failed",
+    "error": {
+      "code": "budget_exceeded",
+      "message": "Spent $0.06"
+    },
+    "model_usd": 0.05751,
+    "total_usd": 0.057843,
+    "steps": 5,
+    "overshoot_x": 1.15
+  },
+  {
+    "model": "moss-advanced",
+    "cap_usd": 0.1,
+    "task": "task_94259a54bdfa44c981fdf1c16109d841",
+    "status": "failed",
+    "error": {
+      "code": "budget_exceeded",
+      "message": "Spent $0.11"
+    },
+    "model_usd": 0.113255,
+    "total_usd": 0.113588,
+    "steps": 9,
+    "overshoot_x": 1.13
+  },
+  {
+    "model": "moss-fast",
+    "cap_usd": 0.01,
+    "task": "task_cb6d46f9bc9f43649a4e752a8c6b444d",
+    "status": "failed",
+    "error": {
+      "code": "budget_exceeded",
+      "message": "Spent $0.01"
+    },
+    "model_usd": 0.010826,
+    "total_usd": 0.011493,
+    "steps": 4,
+    "overshoot_x": 1.08
+  }
+]

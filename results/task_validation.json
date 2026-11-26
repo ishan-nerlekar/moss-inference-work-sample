@@ -1,0 +1,263 @@
+[
+  {
+    "case": "unknown top-level field",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "Unknown field foo",
+    "request_id": "7e058ef603bb45a1acada19b7e72de86"
+  },
+  {
+    "case": "environment.type=desktop",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "environment must be {\"type\": \"browser\"}; v0 runs browser tasks only",
+    "request_id": "8b84ca673de643e1a9354528b6b73df9"
+  },
+  {
+    "case": "missing environment",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "environment must be {\"type\": \"browser\"}; v0 runs browser tasks only",
+    "request_id": "38357aa74fba4ec4aa55d7949d3f524b"
+  },
+  {
+    "case": "missing goal",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "goal must be text of 1 to 20000 characters",
+    "request_id": "154556a9d79e4665a7fcb6e0de9c2615"
+  },
+  {
+    "case": "goal 20,001 chars",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "goal must be text of 1 to 20000 characters",
+    "request_id": "73c2f53db2c94b17809e23fc0634fa34"
+  },
+  {
+    "case": "start_url ftp://",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "environment.start_url must be an http or https URL, or a host such as example.com",
+    "request_id": "79c7dd8788884a339d5a4e9d8df4416e"
+  },
+  {
+    "case": "start_url javascript:",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "environment.start_url must be an http or https URL, or a host such as example.com",
+    "request_id": "c075c46810b34c30b6f144eb0fa8ba17"
+  },
+  {
+    "case": "start_url file://",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "environment.start_url must be an http or https URL, or a host such as example.com",
+    "request_id": "35655b22e3f04dbbbaccb6ac322aac4b"
+  },
+  {
+    "case": "model=moss-ultra (unknown)",
+    "want": "400 model_not_found",
+    "got": "400 model_not_found",
+    "pass": true,
+    "message": "model must be a Moss tier or a Moss catalog model that tasks serve: moss-advanced, moss-balanced, moss-balanced-handoff, moss-fast, moss-fast-beta, anthropic/claude-fable-5.1, anthropic/claude-haiku-5.5, anthropic/claude-opus-5.5, anthropic/claude-sonnet-5.5, deepseek/deepseek-v4.1-flash, deepseek/deepseek-v4.1-flash-1017, google/gemini-3.5-flash-lite, google/gemini-3.8-flash, google/gemini-4-argon, minimax/minimax-m3.1-flash, moonshotai/kimi-k3, openai/gpt-6-astra, openai/gpt-6-luna, openai/gpt-6.1-sol, openai/gpt-6.1-terra, qwen/qwen3.8-flash, z-ai/glm-5.3, z-ai/glm-5.3-flash",
+    "request_id": "5ef68f09944241aebbe7756fe50518b1"
+  },
+  {
+    "case": "effort=extreme",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "effort must be low, medium or high",
+    "request_id": "687674fc801b48bbbecf5086e67865af"
+  },
+  {
+    "case": "max_cost_usd=0.001 (<0.01)",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "limits.max_cost_usd must be a number from 0.01 to 50",
+    "request_id": "5fbae5256cc9462e9e20f40e2c669a7b"
+  },
+  {
+    "case": "max_cost_usd=51 (>50)",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "limits.max_cost_usd must be a number from 0.01 to 50",
+    "request_id": "07ec27f453874cc29f35f5ebf4fef721"
+  },
+  {
+    "case": "max_runtime_seconds=59 (<60)",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "limits.max_runtime_seconds must be a number from 60 to 7200",
+    "request_id": "0d6a4b5a4f394be8a57e5135f1af27e7"
+  },
+  {
+    "case": "max_runtime_seconds=7201 (>7200)",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "limits.max_runtime_seconds must be a number from 60 to 7200",
+    "request_id": "219e572b999a423e924ebcc269a2366b"
+  },
+  {
+    "case": "max_cost_usd as string '1'",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "limits.max_cost_usd must be a number from 0.01 to 50",
+    "request_id": "8e46bc326eb745f6b071eeb116725217"
+  },
+  {
+    "case": "output_schema type=array",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "output_schema must describe one JSON object: its \"type\" must be \"object\". For a list, put it in a property, such as {\"type\": \"object\", \"properties\": {\"items\": {\"type\": \"array\"}}}",
+    "request_id": "7e6bf4cc3f8c4812971785cf94f7cf62"
+  },
+  {
+    "case": "output_schema > 20,000 bytes",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "output_schema must be a JSON Schema object under 20000 bytes",
+    "request_id": "e65e65c9d47140f699bb8f458519b0ae"
+  },
+  {
+    "case": "metadata > 4,000 bytes",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "metadata must be an object under 4000 bytes",
+    "request_id": "44c29825c14d4d6085deccd49d72ba4a"
+  },
+  {
+    "case": "body > 256 KiB",
+    "want": "413 ",
+    "got": "413 invalid_request_error",
+    "pass": true,
+    "message": "The request body is larger than 262144 bytes",
+    "request_id": "803d338d1e2c475882682046672a8687"
+  },
+  {
+    "case": "malformed JSON",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "The body must be JSON, without NaN, Infinity or numbers too big for a float",
+    "request_id": "e41a1e40abfc44468b656e9534c49b99"
+  },
+  {
+    "case": "Idempotency-Key 256 chars",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "Idempotency-Key must be 1 to 255 visible ASCII characters",
+    "request_id": "dec9c99cae71488287d013a4ed73aa78"
+  },
+  {
+    "case": "Idempotency-Key with space",
+    "want": "400 ",
+    "got": "400 invalid_request_error",
+    "pass": true,
+    "message": "Idempotency-Key must be 1 to 255 visible ASCII characters",
+    "request_id": "6c554d2f9b294fefab55d6c5dc1a687b"
+  },
+  {
+    "case": "GET unknown task id",
+    "want": "404 ",
+    "got": "404 not_found_error",
+    "pass": true,
+    "message": "No task with this id in this project",
+    "request_id": "7eb2e98cc5744c68937ab83de053d273"
+  },
+  {
+    "case": "GET malformed task id",
+    "want": "404 ",
+    "got": "404 not_found_error",
+    "pass": true,
+    "message": "No task with this id in this project",
+    "request_id": "a0f3e0aedc404c5d8897b7872a0d794f"
+  },
+  {
+    "case": "cancel unknown task",
+    "want": "404 ",
+    "got": "404 not_found_error",
+    "pass": true,
+    "message": "No task with this id in this project",
+    "request_id": "3abada8041b4430190c8acdd1304e5b0"
+  },
+  {
+    "case": "files of unknown task",
+    "want": "404 ",
+    "got": "404 not_found_error",
+    "pass": true,
+    "message": "No task with this id in this project",
+    "request_id": "87d18720ac3646d79d478e76813f65e2"
+  },
+  {
+    "case": "no auth",
+    "want": "401 ",
+    "got": "401 authentication_error",
+    "pass": true,
+    "message": "Missing bearer token",
+    "request_id": "4408aee4fba1438d8d75bcef4e8a91f9"
+  },
+  {
+    "case": "idempotency: first create",
+    "want": "202 ",
+    "got": "202 None",
+    "pass": true,
+    "message": null,
+    "request_id": "7502c83159564350aa6e7d8a5a670b07"
+  },
+  {
+    "case": "idempotency: same key same body",
+    "want": "202 ",
+    "got": "202 None",
+    "pass": true,
+    "message": null,
+    "request_id": "5201d49f997e42de89ebb503f05a0fe5"
+  },
+  {
+    "case": "idempotency: same id + Idempotent-Replayed header",
+    "pass": true,
+    "got": "task_2d19eb49e3234ea19fe0b0fe5eb1055c / task_2d19eb49e3234ea19fe0b0fe5eb1055c replayed=true"
+  },
+  {
+    "case": "idempotency: same key different body",
+    "want": "422 idempotency_key_reused",
+    "got": "422 idempotency_key_reused",
+    "pass": true,
+    "message": "This Idempotency-Key was sent with another body. Send a new key for a new task",
+    "request_id": "e3695d8e5a96493c9c7962b5d86a8f0b"
+  },
+  {
+    "case": "files before task finishes",
+    "want": "409 task_not_finished",
+    "got": "409 task_not_finished",
+    "pass": true,
+    "message": "The task's files are served once it has finished",
+    "request_id": "ca065d02ceb6426cbfee8ce31f75374d"
+  },
+  {
+    "case": "cancel the idempotency task",
+    "want": "200 ",
+    "got": "200 None",
+    "pass": true,
+    "message": null,
+    "request_id": "ce565dae126a4e9c9be73fb17d639686"
+  }
+]
